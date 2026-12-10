@@ -6,6 +6,7 @@
 <title>Faça seu pedido · Trem pro café</title>
 <meta name="description" content="Cardápio e pedido das quitandas mineiras congeladas da Sandra Márcia, em São Gotardo (MG).">
 <meta name="claude:search" content="Página de pedido de uma marca de quitandas mineiras congeladas chamada Trem pro café. Mostra o cardápio com preços, botões de mais e menos para escolher quantidades, total estimado, nome e data de retirada, e envia o pedido pronto para o WhatsApp. Visual quente em terracota e marrom café sobre fundo branco.">
+<meta name="description" content="Cardápio e pedido das quitandas mineiras congeladas da Sandra Márcia, em São Gotardo (MG).">
 <link rel="icon" href="icone.png">
 <meta property="og:title" content="Trem pro café · Faça seu pedido">
 <meta property="og:description" content="Quitandas mineiras congeladas da Sandra Márcia, em São Gotardo (MG).">
@@ -60,10 +61,15 @@ button{font:inherit;cursor:pointer}
 .qtd button:disabled{opacity:.35;cursor:default}
 .qtd output{min-width:46px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .item.ativo .nome{color:var(--brasa)}
+.item .foto{width:68px;height:68px;border-radius:14px;object-fit:cover;flex:none;background:var(--polvilho)}
+.secao .banner{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block;margin:4px 0 4px;background:var(--polvilho)}
+.ilustrativas{font-size:12px;color:var(--cinza);text-align:center;margin:10px 0 0}
 
 .falta{margin:30px 0 0;border:1.5px dashed var(--casquinha);border-radius:16px;padding:18px;text-align:center}
 .falta .t{font-family:var(--display);font-size:22px}
 .falta p{margin:4px 0 12px;color:var(--cinza);font-size:15px}
+.falta textarea{min-height:80px;margin-bottom:12px;text-align:left}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 .btn-sec{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--zap);color:var(--zap);background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none}
 
 .dados{margin-top:30px}
@@ -111,11 +117,15 @@ footer{text-align:center;color:var(--cinza);font-size:13px;margin:34px 0 10px}
     <div><b>3</b>Envie e combine no WhatsApp</div>
   </div>
 
+  <p class="ilustrativas">Fotos ilustrativas</p>
+
   <div id="cardapio"></div>
 
   <div class="falta">
     <div class="t">Não encontrou o que precisava?</div>
-    <p>Fala comigo que a gente vê junto.</p>
+    <p>Escreve aqui o que você procura e me manda.</p>
+    <label for="falta" class="sr">O que você precisa?</label>
+    <textarea id="falta" placeholder="Ex.: bolo de banana, pão de queijo de 500 g, encomenda pra festa…"></textarea>
     <a class="btn-sec" id="falaComigo" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>Fale comigo</a>
   </div>
 
@@ -123,11 +133,11 @@ footer{text-align:center;color:var(--cinza);font-size:13px;margin:34px 0 10px}
     <h2 id="tDados">Seus dados</h2>
     <label for="nome">Seu nome</label>
     <input id="nome" autocomplete="name" placeholder="Como você se chama?">
-    <label for="data">Quando quer buscar? <small>(a Sandra confirma o dia)</small></label>
+    <label for="data">Quando quer buscar? <small>(a data é confirmada pelo WhatsApp, ao finalizar o pedido)</small></label>
     <input id="data" type="date">
     <label for="obs">Observações <small>(recheio, meio quilo, outro sabor de bolo…)</small></label>
     <textarea id="obs" placeholder="Ex.: pão de queijo recheado de goiabada"></textarea>
-    <div class="importante"><b>Importante</b>Enviar o pedido ainda não confirma a encomenda. Ele só agiliza a conversa: a Sandra responde no WhatsApp para confirmar se tem as quitandas, o valor final, o dia da retirada e o pagamento. Sua encomenda vale depois dessa confirmação.</div>
+    <div class="importante"><b>Importante</b>Enviar o pedido ainda não confirma a encomenda. Ele só agiliza a conversa: após o envio, iremos responder no WhatsApp para confirmar disponibilidade, retirada, o valor final e pagamento. Sua encomenda apenas será válida após essa confirmação.</div>
     <div class="erro" id="erro" role="alert"></div>
   </section>
 
@@ -146,26 +156,26 @@ footer{text-align:center;color:var(--cinza);font-size:13px;margin:34px 0 10px}
 const ZAP = "5534991158695";
 const CARDAPIO = [
   { secao: "Pro seu congelador", sub: "Congelado, pronto pra assar · preço do quilo", itens: [
-    { nome: "Pão de queijo", preco: 45, un: "kg" },
-    { nome: "Biscoito de queijo", preco: 45, un: "kg" },
-    { nome: "Broa de sal", preco: 45, un: "kg" },
-    { nome: "Broa de doce", preco: 45, un: "kg" },
-    { nome: "Pão de queijo recheado", preco: 60, un: "kg" },
+    { nome: "Pão de queijo", foto: "pao-de-queijo", preco: 45, un: "kg" },
+    { nome: "Biscoito de queijo", foto: "biscoito-de-queijo", preco: 45, un: "kg" },
+    { nome: "Broa de sal", foto: "broa-de-sal", preco: 45, un: "kg" },
+    { nome: "Broa de doce", foto: "broa-de-doce", preco: 45, un: "kg" },
+    { nome: "Pão de queijo recheado", foto: "pao-de-queijo-recheado", preco: 60, un: "kg" },
   ]},
   { secao: "Pra sobremesa", sub: "Preço por unidade", itens: [
-    { nome: "Pudim de queijo", preco: 60, un: "un." },
-    { nome: "Pudim de leite condensado", preco: 60, un: "un." },
+    { nome: "Pudim de queijo", foto: "pudim-de-queijo", preco: 60, un: "un." },
+    { nome: "Pudim de leite condensado", foto: "pudim-de-leite-condensado", preco: 60, un: "un." },
   ]},
   { secao: "Bolos caseiros", sub: "Preço por unidade", itens: [
-    { nome: "Bolo de fubá", rotulo: "Fubá", preco: 40, un: "un." },
-    { nome: "Bolo de milho", rotulo: "Milho", preco: 40, un: "un." },
-    { nome: "Bolo de cenoura com cobertura de chocolate", rotulo: "Cenoura com chocolate", preco: 40, un: "un." },
-    { nome: "Bolo de laranja", rotulo: "Laranja", preco: 40, un: "un." },
-    { nome: "Bolo de limão", rotulo: "Limão", preco: 40, un: "un." },
-    { nome: "Bolo de chocolate", rotulo: "Chocolate", preco: 40, un: "un." },
-    { nome: "Bolo formigueiro", rotulo: "Formigueiro", preco: 40, un: "un." },
+    { nome: "Bolo de fubá", rotulo: "Fubá", foto: "bolo-fuba", preco: 40, un: "un." },
+    { nome: "Bolo de milho", rotulo: "Milho", foto: "bolo-milho", preco: 40, un: "un." },
+    { nome: "Bolo de cenoura com cobertura de chocolate", rotulo: "Cenoura com chocolate", foto: "bolo-cenoura", preco: 40, un: "un." },
+    { nome: "Bolo de laranja", rotulo: "Laranja", foto: "bolo-laranja", preco: 40, un: "un." },
+    { nome: "Bolo de limão", rotulo: "Limão", foto: "bolo-limao", preco: 40, un: "un." },
+    { nome: "Bolo de chocolate", rotulo: "Chocolate", foto: "bolo-chocolate", preco: 40, un: "un." },
+    { nome: "Bolo formigueiro", rotulo: "Formigueiro", foto: "bolo-formigueiro", preco: 40, un: "un." },
   ]},
-  { secao: "Torta de frango", sub: "Preço por tamanho", itens: [
+  { secao: "Torta de frango", sub: "Preço por tamanho", foto: "torta-de-frango", itens: [
     { nome: "Torta de frango pequena", rotulo: "Pequena", preco: 60, un: "un." },
     { nome: "Torta de frango média", rotulo: "Média", preco: 90, un: "un." },
     { nome: "Torta de frango grande", rotulo: "Grande", preco: 120, un: "un." },
@@ -179,12 +189,12 @@ const el = document.getElementById("cardapio");
 CARDAPIO.forEach((s, si) => {
   const sec = document.createElement("section");
   sec.className = "secao";
-  sec.innerHTML = `<h2>${s.secao}</h2><div class="sub">${s.sub}</div>`;
+  sec.innerHTML = `<h2>${s.secao}</h2><div class="sub">${s.sub}</div>` + (s.foto ? `<img class="banner" src="fotos/${s.foto}.webp" alt="${s.secao}" loading="lazy" width="480" height="300">` : "");
   s.itens.forEach((it, ii) => {
     const id = si + "-" + ii; qtd[id] = 0;
     const row = document.createElement("div");
     row.className = "item"; row.id = "i" + id;
-    row.innerHTML = `<div class="info"><div class="nome">${it.rotulo || it.nome}</div><div class="preco">${real(it.preco)}${it.un === "kg" ? " o quilo" : ""}</div></div>
+    row.innerHTML = (it.foto ? `<img class="foto" src="fotos/${it.foto}.webp" alt="" loading="lazy" width="68" height="68">` : "") + `<div class="info"><div class="nome">${it.rotulo || it.nome}</div><div class="preco">${real(it.preco)}${it.un === "kg" ? " o quilo" : ""}</div></div>
       <div class="qtd"><button type="button" class="menos" aria-label="Tirar ${it.rotulo || it.nome}" disabled>−</button><output aria-live="polite">0</output><button type="button" class="mais" aria-label="Pôr ${it.rotulo || it.nome}">+</button></div>`;
     row.querySelector(".menos").onclick = () => mudar(id, -1);
     row.querySelector(".mais").onclick = () => mudar(id, 1);
@@ -220,7 +230,13 @@ function dataBR(v) { if (!v) return ""; const [a, m, d] = v.split("-"); return `
 const hoje = new Date(); hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
 document.getElementById("data").min = hoje.toISOString().slice(0, 10);
 
-document.getElementById("falaComigo").href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent("Oi, Sandra! Vim pelo cardápio do Trem pro café e queria saber de uma coisa que não achei lá:");
+const falaComigo = document.getElementById("falaComigo");
+function linkFalaComigo() {
+  const txt = document.getElementById("falta").value.trim();
+  falaComigo.href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent("Oi, Sandra! Vim pelo cardápio do Trem pro café e queria saber de uma coisa que não achei lá:" + (txt ? "\n\n" + txt : ""));
+}
+document.getElementById("falta").addEventListener("input", linkFalaComigo);
+linkFalaComigo();
 
 document.getElementById("enviar").onclick = () => {
   const ids = escolhidos();
@@ -240,7 +256,7 @@ document.getElementById("enviar").onclick = () => {
     "*Total estimado: " + real(total) + "*",
     "",
     "Nome: " + nome,
-    data ? "Quero buscar: " + data : "Quero buscar: a combinar",
+    data ? "Data que eu queria buscar: " + data + " (a confirmar)" : "Data de retirada: a combinar",
     obs ? "Observações: " + obs : "",
     "",
     "Fico no aguardo da sua confirmação!",
