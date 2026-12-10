@@ -152,6 +152,26 @@ section{padding:72px 0;border-top:1px solid var(--linha)}
 .frase span{font-size:14px;color:var(--cinza)}
 .arq code{background:#F3F1EE;padding:2px 6px;border-radius:6px;font-size:14px}
 footer{padding:40px 0 60px;color:var(--cinza);font-size:14px;border-top:1px solid var(--linha)}
+.pilares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+@media (max-width:760px){.pilares{grid-template-columns:1fr}}
+.pilar{border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.pilar .num{font-family:var(--mao);font-weight:700;font-size:30px;line-height:1}
+.pilar h3{font-size:27px;margin:0}
+.pilar .papel{font-size:15px;opacity:.9;margin:0}
+.pilar .lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;opacity:.8}
+.pilar ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+.pilar ul li{margin-bottom:5px}
+.pilar .gancho{font-family:var(--display);font-size:20px;line-height:1.25;border-top:1px solid currentColor;padding-top:12px;margin-top:auto;opacity:.95}
+.p1{background:var(--brasa);color:#fff}
+.p2{background:var(--polvilho);color:var(--cafe)}
+.p3{background:var(--casquinha);color:var(--cafe)}
+.p4{background:var(--cafe);color:var(--polvilho)}
+.ritmo{margin-top:22px;border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.ritmo table{width:100%;border-collapse:collapse;font-size:15px}
+.ritmo th,.ritmo td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--linha);vertical-align:top}
+.ritmo th{background:#FAFAF9;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza)}
+.ritmo tr:last-child td{border-bottom:0}
+.ritmo .tag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
 :focus-visible{outline:3px solid var(--brasa);outline-offset:2px}
 </style>
 </head>
@@ -430,6 +450,80 @@ footer{padding:40px 0 60px;color:var(--cinza);font-size:14px;border-top:1px soli
         <p class="nota" style="margin-top:12px;text-align:center">Preços do cardápio atual. Quando a Sandra tiver unidades por quilo, recheios e tamanhos, eles entram embaixo de cada item.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Conteúdo</div>
+    <h2>Os quatro pilares do feed</h2>
+    <p class="lead">Tudo o que o Trem pro café posta parte de um destes quatro assuntos. Juntos, eles fazem a pessoa sentir vontade, lembrar, rir e pedir.</p>
+    <div class="pilares">
+      <div class="pilar p1">
+        <div class="num">1</div>
+        <h3>A comida em evidência</h3>
+        <p class="papel">Dar água na boca. A quitanda é a estrela: casquinha dourada, queijo puxando, vapor saindo do forno.</p>
+        <div class="lbl">Como aparece</div>
+        <ul>
+          <li>Reels curtos do forno abrindo e do pão de queijo sendo partido</li>
+          <li>Close da massa, do recheio, da broa esfarelando</li>
+          <li>Série “Hoje tem ___ pro café”, sempre no mesmo cenário</li>
+          <li>Antes e depois: do congelador pro forno, do forno pra mesa</li>
+        </ul>
+        <div class="gancho">“Olha essa casquinha e me diz que não deu vontade.”</div>
+      </div>
+      <div class="pilar p2">
+        <div class="num">2</div>
+        <h3>Memória e afeto</h3>
+        <p class="papel">O café da tarde da casa da mãe, da avó, da infância. Um momento tranquilo, com comida feita em casa e receita de família.</p>
+        <div class="lbl">Como aparece</div>
+        <ul>
+          <li>A Sandra contando a receita que aprendeu com a mãe</li>
+          <li>O ritual do café: coar, pôr a mesa, sentar com calma</li>
+          <li>Perguntas que puxam lembrança: “qual quitanda te leva pra infância?”</li>
+          <li>Bastidores da cozinha: as mãos fazendo a massa, uma por uma</li>
+        </ul>
+        <div class="gancho">“Tem cheiro que é abraço. O de pão de queijo saindo do forno é um deles.”</div>
+      </div>
+      <div class="pilar p3">
+        <div class="num">3</div>
+        <h3>Mineirês</h3>
+        <p class="papel">O humor e o jeito de falar de Minas. É o pilar que faz a pessoa marcar o amigo e compartilhar.</p>
+        <div class="lbl">Como aparece</div>
+        <ul>
+          <li>Dicionário do trem: tudo em Minas é trem, e o trem bom é esse aqui</li>
+          <li>“Pão de queijo com queijo e requeijão? Claro, uai.”</li>
+          <li>Memes de situação: a visita chegando e o mineiro já pondo a mesa</li>
+          <li>Enquetes: “biscoito ou bolacha?”, “broa ou pão de queijo?”</li>
+        </ul>
+        <div class="gancho">“Mineiro não oferece café. Mineiro pergunta: aceita um cafezin?”</div>
+      </div>
+      <div class="pilar p4">
+        <div class="num">4</div>
+        <h3>Praticidade do congelador</h3>
+        <p class="papel">Quitanda caseira pronta no freezer: assar e servir em poucos minutos, principalmente com visita chegando no fim de ano.</p>
+        <div class="lbl">Como aparece</div>
+        <ul>
+          <li>Visita avisou que está chegando? Do congelador pro forno</li>
+          <li>Como assar cada quitanda direto do freezer (tempo e temperatura da Sandra)</li>
+          <li>Kit fim de ano: o que ter no congelador pras festas</li>
+          <li>Lembretes de encomenda com prazo antes do Natal e do Ano Novo</li>
+        </ul>
+        <div class="gancho">“A visita avisou que tá chegando. Você abriu o congelador e sorriu.”</div>
+      </div>
+    </div>
+    <div class="ritmo">
+      <table>
+        <thead><tr><th>Semana</th><th>Pilar</th><th>Ideia</th></tr></thead>
+        <tbody>
+          <tr><td>Segunda</td><td><span class="tag" style="background:var(--casquinha)"></span>Mineirês</td><td>Um trem do dicionário mineiro, pra começar a semana rindo</td></tr>
+          <tr><td>Quarta</td><td><span class="tag" style="background:var(--brasa)"></span>Comida</td><td>Reels do forno: “Hoje tem pão de queijo pro café”</td></tr>
+          <tr><td>Sexta</td><td><span class="tag" style="background:var(--cafe)"></span>Praticidade</td><td>Fim de semana com visita: o que ter no congelador e link do pedido</td></tr>
+          <tr><td>Domingo</td><td><span class="tag" style="background:#E4D6BC"></span>Memória</td><td>O café de domingo da família, a receita da mãe da Sandra</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota" style="margin-top:12px">Nos stories, todo dia: bastidor da cozinha, enquete e o link de pedido. Em dezembro, a praticidade ganha mais espaço por causa das visitas e festas.</p>
   </div>
 </section>
 
